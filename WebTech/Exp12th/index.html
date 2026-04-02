@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Study Planner Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#667eea,#764ba2);
+color:white;
+min-height:100vh;
+
+}
+
+/* HEADER */
+
+header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 60px;
+
+background:rgba(0,0,0,0.3);
+
+}
+
+nav a{
+
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:500;
+
+}
+
+button{
+
+cursor:pointer;
+
+}
+
+/* HERO */
+
+.hero{
+
+text-align:center;
+padding:60px;
+
+}
+
+.hero h2{
+
+font-size:38px;
+
+}
+
+/* SUBJECTS */
+
+.subjects{
+
+padding:40px;
+
+}
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+
+}
+
+.card{
+
+background:white;
+color:black;
+padding:20px;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:scale(1.05);
+
+}
+
+/* TASK MANAGER */
+
+.tasks{
+
+padding:40px;
+text-align:center;
+
+}
+
+input{
+
+padding:10px;
+border:none;
+border-radius:5px;
+width:250px;
+
+}
+
+.addBtn{
+
+padding:10px 15px;
+background:#ffd369;
+border:none;
+margin-left:5px;
+
+}
+
+ul{
+
+list-style:none;
+margin-top:20px;
+
+}
+
+li{
+
+background:white;
+color:black;
+margin:10px auto;
+padding:10px;
+max-width:400px;
+border-radius:6px;
+
+display:flex;
+justify-content:space-between;
+
+}
+
+/* TIMER */
+
+.timer{
+
+text-align:center;
+padding:40px;
+
+}
+
+#time{
+
+font-size:40px;
+margin:20px;
+
+}
+
+/* PROGRESS */
+
+.progress{
+
+text-align:center;
+padding:40px;
+
+}
+
+.bar{
+
+width:60%;
+height:20px;
+background:#ddd;
+margin:auto;
+border-radius:20px;
+
+}
+
+.fill{
+
+height:100%;
+width:40%;
+background:#00ffae;
+border-radius:20px;
+
+}
+
+/* DARK MODE */
+
+.dark{
+
+background:#111;
+color:white;
+
+}
+
+footer{
+
+text-align:center;
+padding:20px;
+background:rgba(0,0,0,0.3);
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>📚 Study Planner Pro</h1>
+
+<nav>
+
+<a href="#">Home</a>
+<a href="#">Subjects</a>
+<a href="#">Tasks</a>
+<a href="#">Timer</a>
+
+<button onclick="toggleMode()">🌙</button>
+
+</nav>
+
+</header>
+
+
+<section class="hero">
+
+<h2>Plan Your Study Efficiently</h2>
+<p>Organize tasks, track progress, and stay productive.</p>
+
+</section>
+
+
+<section class="subjects">
+
+<h2>Subjects</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>Mathematics</h3>
+<p>Practice formulas and problems</p>
+</div>
+
+<div class="card">
+<h3>Programming</h3>
+<p>HTML CSS Java Node.js</p>
+</div>
+
+<div class="card">
+<h3>Science</h3>
+<p>Concepts and experiments</p>
+</div>
+
+<div class="card">
+<h3>History</h3>
+<p>Events and timelines</p>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="tasks">
+
+<h2>Task Manager</h2>
+
+<input id="taskInput" placeholder="Enter study task">
+
+<button class="addBtn" onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+</section>
+
+
+<section class="timer">
+
+<h2>Study Timer</h2>
+
+<div id="time">25:00</div>
+
+<button onclick="startTimer()">Start</button>
+
+<button onclick="resetTimer()">Reset</button>
+
+</section>
+
+
+<section class="progress">
+
+<h2>Study Progress</h2>
+
+<div class="bar">
+<div class="fill"></div>
+</div>
+
+<p>40% Completed</p>
+
+</section>
+
+
+<footer>
+
+<p>Study Planner 2026</p>
+
+</footer>
+
+
+<script>
+
+/* TASK MANAGER */
+
+function addTask(){
+
+let input=document.getElementById("taskInput");
+
+let task=input.value;
+
+if(task==="") return;
+
+let li=document.createElement("li");
+
+li.innerHTML=task+" <button onclick='this.parentElement.remove()'>❌</button>";
+
+document.getElementById("taskList").appendChild(li);
+
+input.value="";
+
+}
+
+
+/* TIMER */
+
+let time=1500;
+
+let timer;
+
+function startTimer(){
+
+timer=setInterval(function(){
+
+let minutes=Math.floor(time/60);
+
+let seconds=time%60;
+
+document.getElementById("time").innerHTML=
+minutes+":"+(seconds<10?"0"+seconds:seconds);
+
+time--;
+
+if(time<0) clearInterval(timer);
+
+},1000);
+
+}
+
+function resetTimer(){
+
+clearInterval(timer);
+
+time=1500;
+
+document.getElementById("time").innerHTML="25:00";
+
+}
+
+
+/* DARK MODE */
+
+function toggleMode(){
+
+document.body.classList.toggle("dark");
+
+}
+
+</script>
+
+</body>
+</html>
