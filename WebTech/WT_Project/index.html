@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Quiz System</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ===== STYLESHEET ===== -->
+    <link rel="stylesheet" href="Style.css" />
+  </head>
+  <body>
+    <!-- 
+       PAGE 1 — WELCOME SCREEN
+    -->
+    <div id="page-welcome" class="page active">
+      <div class="hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+      <div class="welcome-card card-glass">
+        <div class="logo-ring">
+          <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle
+              cx="32"
+              cy="32"
+              r="30"
+              stroke="url(#lg1)"
+              stroke-width="2.5"
+            />
+            <path
+              d="M20 32l8 8 16-16"
+              stroke="#fff"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <defs>
+              <linearGradient
+                id="lg1"
+                x1="2"
+                y1="2"
+                x2="62"
+                y2="62"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop stop-color="#60a5fa" />
+                <stop offset="1" stop-color="#3b82f6" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="site-title">
+          Online Quiz<br /><span class="accent">System</span>
+        </h1>
+        <p class="site-sub">
+          Test your knowledge across 10 technical & general topics.<br />Pick a
+          subject, beat the clock, and see how you score.
+        </p>
+
+        <div class="input-group">
+          <label for="user-name">Your Name</label>
+          <input
+            id="user-name"
+            type="text"
+            placeholder="Enter your full name…"
+            autocomplete="off"
+          />
+          <span class="input-err" id="name-err"
+            >Please enter your name to continue.</span
+          >
+        </div>
+
+        <button class="btn btn-primary btn-xl" id="btn-start">
+          Start Quiz
+          <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path
+              fill-rule="evenodd"
+              d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!--
+       PAGE 2 — SUBJECT SELECTION
+    -->
+    <div id="page-subjects" class="page">
+      <div class="hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+      </div>
+      <div class="subjects-wrap">
+        <div class="section-header">
+          <p class="greeting" id="greeting-name">Hello, Student!</p>
+          <h2>Choose Your Subject</h2>
+          <p class="section-sub">
+            Select a topic and challenge yourself with 10 questions.
+          </p>
+        </div>
+
+        <!-- Subject cards grid -->
+        <div class="subjects-grid" id="subjects-grid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 
+       PAGE 3 — QUIZ
+     -->
+    <div id="page-quiz" class="page">
+      <div class="quiz-wrap">
+        <!-- Top bar -->
+        <div class="quiz-topbar">
+          <div class="quiz-meta">
+            <span class="quiz-subject-tag" id="quiz-subject-tag">HTML</span>
+            <span class="quiz-user-tag" id="quiz-user-tag">Student</span>
+          </div>
+          <!-- Timer ring -->
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring" viewBox="0 0 52 52">
+              <circle class="ring-bg" cx="26" cy="26" r="22" />
+              <circle class="ring-fg" id="ring-fg" cx="26" cy="26" r="22" />
+            </svg>
+            <span class="timer-num" id="timer-num">15</span>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-label" id="progress-label"
+            >Question 1 of 10</span
+          >
+        </div>
+
+        <!-- Question card -->
+        <div class="question-card card-glass" id="question-card">
+          <p class="q-number" id="q-number">Q1</p>
+          <p class="q-text" id="q-text">Loading question…</p>
+
+          <div class="options-grid" id="options-grid">
+            <!-- Injected by JS -->
+          </div>
+        </div>
+
+        <!-- Next button -->
+        <div class="quiz-actions">
+          <button class="btn btn-primary" id="btn-next" disabled>
+            Next Question
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 
+       PAGE 4 — RESULT
+     -->
+    <div id="page-result" class="page">
+      <div class="hero-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+      <div class="result-card card-glass">
+        <!-- Trophy / emoji -->
+        <div class="result-trophy" id="result-trophy">🏆</div>
+
+        <h2 class="result-heading">Quiz Complete!</h2>
+        <p class="result-user" id="result-user">Well done, Student!</p>
+        <p class="result-subject" id="result-subject">Subject: HTML</p>
+
+        <!-- Score ring -->
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="score-ring-bg" cx="60" cy="60" r="50" />
+            <circle
+              class="score-ring-fg"
+              id="score-ring-fg"
+              cx="60"
+              cy="60"
+              r="50"
+              stroke-dasharray="314"
+              stroke-dashoffset="314"
+            />
+          </svg>
+          <div class="score-center">
+            <span class="score-pct" id="score-pct">0%</span>
+            <span class="score-frac" id="score-frac">0/10</span>
+          </div>
+        </div>
+
+        <!-- Performance message -->
+        <div class="perf-badge" id="perf-badge">
+          <span id="perf-emoji">⭐</span>
+          <span id="perf-msg">Good job!</span>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btn-retry">
+            Try Same Subject
+          </button>
+          <button class="btn btn-outline" id="btn-change">
+            Change Subject
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SCRIPT ===== -->
+    <script src="Script.js"></script>
+  </body>
+</html>

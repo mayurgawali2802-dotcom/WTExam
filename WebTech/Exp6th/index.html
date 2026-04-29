@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Landing Page</title>
+
+<!-- Bootstrap CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background-color:#f4f6f9;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Hero Section */
+.hero{
+    background: linear-gradient(135deg,#0d6efd,#4dabf7);
+    color:white;
+    padding:120px 20px;
+    text-align:center;
+}
+
+/* Cards */
+.card{
+    transition:0.3s;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Footer */
+footer{
+    background:#0d6efd;
+    color:white;
+    padding:15px;
+    text-align:center;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">CERVA</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#">Features</a></li>
+<li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- Jumbotron / Hero Section -->
+<section class="hero">
+<div class="container">
+<h1 class="display-4 fw-bold">Build Modern Websites</h1>
+<p class="lead">Create beautiful and responsive websites easily with Bootstrap components.</p>
+<a href="#" class="btn btn-light btn-lg mt-3">Get Started</a>
+</div>
+</section>
+
+<!-- Cards Section -->
+<div class="container mt-5">
+<h2 class="text-center mb-4">Our Features</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+<div class="card text-center p-3">
+<div class="card-body">
+<h5 class="card-title">Responsive Design</h5>
+<p class="card-text">Our landing pages are fully responsive and work perfectly on mobile, tablet and desktop.</p>
+<a href="#" class="btn btn-primary">Learn More</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card text-center p-3">
+<div class="card-body">
+<h5 class="card-title">Modern UI</h5>
+<p class="card-text">Clean and professional user interface using Bootstrap components and modern layouts.</p>
+<a href="#" class="btn btn-primary">Learn More</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card text-center p-3">
+<div class="card-body">
+<h5 class="card-title">Easy Customization</h5>
+<p class="card-text">You can easily modify colors, fonts and components to match your project needs.</p>
+<a href="#" class="btn btn-primary">Learn More</a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<!-- Footer -->
+<footer class="mt-5">
+<p>© 2026 CERVA Landing Page | Designed with Bootstrap</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

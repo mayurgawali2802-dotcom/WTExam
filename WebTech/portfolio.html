@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mayur Gawali | Portfolio</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        scroll-behavior: smooth;
+      }
+
+      /* Navigation */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 10%;
+        position: fixed;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(10px);
+      }
+
+      nav h2 {
+        color: #00f5d4;
+      }
+
+      nav ul {
+        list-style: none;
+        display: flex;
+      }
+
+      nav ul li {
+        margin-left: 30px;
+      }
+
+      nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      nav ul li a:hover {
+        color: #00f5d4;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .hero h1 {
+        font-size: 50px;
+      }
+
+      .hero span {
+        color: #00f5d4;
+      }
+
+      .hero p {
+        margin-top: 15px;
+        font-size: 20px;
+        opacity: 0.8;
+      }
+
+      .btn {
+        margin-top: 25px;
+        padding: 12px 25px;
+        background: #00f5d4;
+        color: #000;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: white;
+      }
+
+      /* Sections */
+      section {
+        padding: 80px 10%;
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 32px;
+        color: #00f5d4;
+      }
+
+      /* About */
+      .about p {
+        text-align: center;
+        max-width: 800px;
+        margin: auto;
+        line-height: 1.8;
+      }
+
+      /* Skills */
+      .skills-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+      }
+
+      .skill {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      .skill h4 {
+        margin-bottom: 10px;
+      }
+
+      .progress {
+        background: #444;
+        border-radius: 20px;
+        overflow: hidden;
+      }
+
+      .progress div {
+        height: 10px;
+        background: #00f5d4;
+      }
+
+      /* Projects */
+      .projects-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+      }
+
+      .project-card {
+        background: rgba(255, 255, 255, 0.1);
+        padding: 25px;
+        border-radius: 15px;
+        transition: 0.3s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .project-card ul {
+        margin-top: 10px;
+        padding-left: 20px;
+      }
+
+      .project-card ul li {
+        margin-bottom: 8px;
+      }
+
+      /* Contact */
+      .contact {
+        text-align: center;
+      }
+
+      .contact a {
+        color: #00f5d4;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      /* Footer */
+      footer {
+        text-align: center;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.5);
+        margin-top: 40px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+        }
+        nav ul {
+          margin-top: 10px;
+        }
+        .hero h1 {
+          font-size: 35px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <h2>MAYUR GAWALI</h2>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <h1>Hello, I'm <span>Mayur Gawali</span></h1>
+      <p>Second Year B.Tech Engineering Student at AISSMS IOIT</p>
+      <button
+        class="btn"
+        onclick="document.getElementById('contact').scrollIntoView()"
+      >
+        Contact Me
+      </button>
+    </section>
+
+    <section id="about" class="about">
+      <h2 class="section-title">About Me</h2>
+      <p>
+        I am a passionate engineering student currently pursuing my Second Year
+        B.Tech at AISSMS IOIT. I love web development and enjoy building modern,
+        responsive and user-friendly websites. I am continuously learning new
+        technologies and improving my coding skills to become a professional
+        software developer.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2 class="section-title">My Skills</h2>
+      <div class="skills-container">
+        <div class="skill">
+          <h4>HTML</h4>
+          <div class="progress"><div style="width: 90%"></div></div>
+        </div>
+        <div class="skill">
+          <h4>CSS</h4>
+          <div class="progress"><div style="width: 85%"></div></div>
+        </div>
+        <div class="skill">
+          <h4>JavaScript</h4>
+          <div class="progress"><div style="width: 70%"></div></div>
+        </div>
+        <div class="skill">
+          <h4>Java</h4>
+          <div class="progress"><div style="width: 75%"></div></div>
+        </div>
+        <div class="skill">
+          <h4>.NET</h4>
+          <div class="progress"><div style="width: 65%"></div></div>
+        </div>
+        <div class="skill">
+          <h4>MySQL</h4>
+          <div class="progress"><div style="width: 70%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-container">
+        <div class="project-card">
+          <h3>Financial Management System</h3>
+          <ul>
+            <li>
+              A .NET-based desktop application to track and manage daily
+              expenses.
+            </li>
+            <li>Designed to simplify financial record management.</li>
+          </ul>
+        </div>
+
+        <div class="project-card">
+          <h3>Student Management System</h3>
+          <ul>
+            <li>Developed using Python Tkinter for GUI.</li>
+            <li>Used MySQL for database management.</li>
+            <li>Implemented full CRUD operations.</li>
+          </ul>
+        </div>
+
+        <div class="project-card">
+          <h3>Medicare Android Application</h3>
+          <ul>
+            <li>Healthcare app to book appointments and order medicines.</li>
+            <li>Designed user-friendly XML interface.</li>
+            <li>Developed functionality using Java.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 class="section-title">Contact Me</h2>
+      <p>
+        Email:
+        <a href="mailto:gawali.mayur25@gmail.com">gawali.mayur25@gmail.com</a>
+      </p>
+    </section>
+  </body>
+</html>

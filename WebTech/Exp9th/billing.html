@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Billing</title>
+
+<style>
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#36d1dc,#5b86e5);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    width:450px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+}
+
+table{
+    width:100%;
+    margin-top:15px;
+    border-collapse:collapse;
+}
+
+td,th{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+.total{
+    font-weight:bold;
+}
+
+textarea{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:12px;
+    background:#36d1dc;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2bb6c0;
+}
+
+</style>
+
+<script>
+
+function generateBill(){
+
+let data=localStorage.getItem("food").split("-");
+let foodName=data[0];
+let price=parseInt(data[1]);
+
+let qty=parseInt(localStorage.getItem("qty"));
+
+let total=price*qty;
+
+document.getElementById("foodName").innerHTML=foodName;
+document.getElementById("price").innerHTML=price;
+document.getElementById("qty").innerHTML=qty;
+document.getElementById("total").innerHTML=total;
+
+}
+
+function submitFeedback(){
+
+alert("Thank you for your feedback!");
+
+}
+
+</script>
+
+</head>
+
+<body onload="generateBill()">
+
+<div class="container">
+
+<h2>🧾 Billing</h2>
+
+<table>
+
+<tr>
+<th>Food</th>
+<th>Price</th>
+<th>Quantity</th>
+<th>Total</th>
+</tr>
+
+<tr>
+<td id="foodName"></td>
+<td id="price"></td>
+<td id="qty"></td>
+<td id="total"></td>
+</tr>
+
+</table>
+
+<h3>⭐ Feedback</h3>
+
+<textarea rows="4" placeholder="Write your feedback"></textarea>
+
+<button onclick="submitFeedback()">Submit Feedback</button>
+
+</div>
+
+</body>
+</html>

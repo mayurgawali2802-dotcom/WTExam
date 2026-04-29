@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Registration Form</title>
+
+<style>
+
+body{
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:35px;
+    width:380px;
+    border-radius:10px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+label{
+    font-weight:600;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:14px;
+}
+
+input:focus{
+    border-color:#667eea;
+    outline:none;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#667eea;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#5a67d8;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+}
+
+</style>
+
+<script>
+
+function validateForm(){
+
+let name=document.getElementById("name").value;
+let password=document.getElementById("password").value;
+let email=document.getElementById("email").value;
+let phone=document.getElementById("phone").value;
+
+let namePattern=/^[A-Za-z ]+$/;
+let emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+let phonePattern=/^[0-9]{10}$/;
+
+if(!namePattern.test(name) || name.length<6){
+alert("Name must contain alphabets only and minimum 6 characters.");
+return false;
+}
+
+if(password.length<6){
+alert("Password must be at least 6 characters.");
+return false;
+}
+
+if(!emailPattern.test(email)){
+alert("Enter valid Email ID (example: name@domain.com)");
+return false;
+}
+
+if(!phonePattern.test(phone)){
+alert("Phone number must contain exactly 10 digits.");
+return false;
+}
+
+alert("Registration Successful!");
+return true;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📝 User Registration</h2>
+
+<form onsubmit="return validateForm()">
+
+<label>Name</label>
+<input type="text" id="name" placeholder="Enter full name">
+
+<label>Email</label>
+<input type="text" id="email" placeholder="name@domain.com">
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Enter password">
+
+<label>Phone Number</label>
+<input type="text" id="phone" placeholder="10 digit phone number">
+
+<button type="submit">Register</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

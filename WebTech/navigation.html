@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RUBIS | Modern Website</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: #fff;
+      }
+
+      /*  NAVBAR  */
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 60px;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 1000;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: #00e0ff;
+      }
+
+      /* Menu */
+      .navbar ul {
+        list-style: none;
+        display: flex;
+        gap: 15px;
+      }
+
+      .navbar ul li {
+        position: relative;
+      }
+
+      /* Nav Links */
+      .navbar ul li a {
+        text-decoration: none;
+        color: #fff;
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+        transition: 0.3s ease;
+      }
+
+      .navbar ul li a:hover {
+        color: #00e0ff;
+      }
+
+      /* Arrow */
+      .navbar ul li a span {
+        margin-left: 6px;
+        font-size: 12px;
+        transition: 0.3s;
+      }
+
+      /* Rotate only main dropdown arrow */
+      .navbar ul li:hover > a span {
+        transform: rotate(180deg);
+      }
+
+      /* ================= MAIN DROPDOWN ================= */
+
+      .dropdown {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        min-width: 220px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        border-radius: 12px;
+        padding: 8px 0;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+      }
+
+      /* Show dropdown smoothly */
+      .navbar ul li:hover > .dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+      }
+
+      /* Dropdown links */
+      .dropdown li {
+        position: relative;
+      }
+
+      .dropdown li a {
+        color: #fff;
+        padding: 12px 20px;
+        display: block;
+        transition: 0.3s;
+      }
+
+      .dropdown li a:hover {
+        background: rgba(255, 255, 255, 0.15);
+        padding-left: 25px;
+      }
+
+      /* ================= NESTED DROPDOWN ================= */
+
+      .nested-dropdown {
+        position: absolute;
+        top: 60px;
+        left: 15%;
+        min-width: 220px;
+        background: rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(15px);
+        border-radius: 12px;
+        padding: 8px 0;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(10px);
+        transition: all 0.3s ease;
+      }
+
+      /* Show nested smoothly */
+      .dropdown li:hover > .nested-dropdown {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+      }
+
+      /* ================= HERO ================= */
+
+      .hero {
+        text-align: center;
+        padding: 120px 20px 80px 20px;
+      }
+
+      .hero h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+        font-weight: 700;
+      }
+
+      .hero p {
+        max-width: 600px;
+        margin: auto;
+        font-size: 18px;
+        line-height: 1.6;
+        opacity: 0.9;
+      }
+
+      .btn {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 12px 28px;
+        background: #00e0ff;
+        color: #000;
+        border-radius: 30px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #fff;
+      }
+
+      /* ================= CARDS ================= */
+
+      .container {
+        display: flex;
+        gap: 30px;
+        padding: 50px 60px;
+      }
+
+      .card {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.08);
+        padding: 30px;
+        border-radius: 15px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+      }
+
+      .card h3 {
+        margin-bottom: 15px;
+      }
+
+      /* ================= FOOTER ================= */
+
+      .footer {
+        text-align: center;
+        padding: 25px;
+        background: rgba(0, 0, 0, 0.4);
+        margin-top: 40px;
+        font-size: 14px;
+      }
+
+      /* ================= RESPONSIVE ================= */
+
+      @media (max-width: 900px) {
+        .navbar {
+          flex-direction: column;
+          padding: 20px;
+        }
+
+        .navbar ul {
+          flex-direction: column;
+          width: 100%;
+          margin-top: 15px;
+        }
+
+        .dropdown,
+        .nested-dropdown {
+          position: static;
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          box-shadow: none;
+          background: rgba(255, 255, 255, 0.08);
+        }
+
+        .container {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <div class="navbar">
+      <div class="logo">RUBIS</div>
+      <ul>
+        <li><a href="#">Home</a></li>
+
+        <li>
+          <a href="#">Services <span>▾</span></a>
+          <ul class="dropdown">
+            <li><a href="#">Web Design</a></li>
+
+            <li>
+              <a href="#">Development <span>▸</span></a>
+              <ul class="nested-dropdown">
+                <li><a href="#">Frontend</a></li>
+                <li><a href="#">Backend</a></li>
+                <li><a href="#">Full Stack</a></li>
+              </ul>
+            </li>
+
+            <li><a href="#">Marketing</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <h1>Welcome to RUBIS</h1>
+      <p>
+        RUBIS is a modern, stylish and professional website template with smooth
+        navigation, nested dropdown menus and elegant layout.
+      </p>
+      <a href="#" class="btn">Get Started</a>
+    </div>
+
+    <!-- CARDS -->
+    <div class="container">
+      <div class="card">
+        <h3>Creative Design</h3>
+        <p>Modern UI/UX solutions with clean layouts and smooth animations.</p>
+      </div>
+
+      <div class="card">
+        <h3>Smart Development</h3>
+        <p>High-performance responsive websites using latest technologies.</p>
+      </div>
+
+      <div class="card">
+        <h3>Digital Growth</h3>
+        <p>Marketing strategies that help your business grow rapidly.</p>
+      </div>
+    </div>
+  </body>
+</html>

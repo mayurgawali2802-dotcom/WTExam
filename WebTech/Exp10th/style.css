@@ -1,0 +1,36 @@
+body{
+font-family:Segoe UI;
+margin:0;
+background:linear-gradient(135deg,#667eea,#764ba2);
+color:white;
+text-align:center;
+}
+
+header{
+padding:40px;
+}
+
+.card{
+background:white;
+color:black;
+width:400px;
+margin:auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+background:#667eea;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#5563d1;
+}

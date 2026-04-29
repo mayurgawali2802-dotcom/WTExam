@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Food Order</title>
+
+<style>
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#ff9966,#ff5e62);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    width:420px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+label{
+    font-weight:600;
+}
+
+select,input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    margin-bottom:15px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#ff5e62;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e04e50;
+}
+
+</style>
+
+<script>
+
+function placeOrder(){
+
+let food=document.getElementById("food").value;
+let quantity=document.getElementById("qty").value;
+
+localStorage.setItem("food",food);
+localStorage.setItem("qty",quantity);
+
+window.location.href="billing.html";
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🍔 Food Order</h2>
+
+<label>Select Food Item</label>
+
+<select id="food">
+
+<option value="Pizza-300">Pizza (₹300)</option>
+<option value="Burger-150">Burger (₹150)</option>
+<option value="Pasta-200">Pasta (₹200)</option>
+<option value="Sandwich-120">Sandwich (₹120)</option>
+
+</select>
+
+<label>Quantity</label>
+
+<input type="number" id="qty" min="1" value="1">
+
+<button onclick="placeOrder()">Generate Bill</button>
+
+</div>
+
+</body>
+</html>
